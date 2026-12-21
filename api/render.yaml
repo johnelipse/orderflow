@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: orderflow-api
+    runtime: go
+    plan: free
+    region: oregon
+    rootDir: api
+    buildCommand: go build -o bin/orderflow-api .
+    preDeployCommand: go run ./migrations
+    startCommand: ./bin/orderflow-api
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: GIN_MODE
+        value: release
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: APP_URL
+        sync: false
+      - key: COOKIE_SECURE
+        value: true
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: RESEND_FROM_NAME
+        value: OrderFlow
+      - key: OUTBOX_WORKER_ENABLED
+        value: true
+      - key: OUTBOX_POLL_INTERVAL
+        value: 2s
+      - key: OUTBOX_BATCH_SIZE
+        value: 20
+      - key: OUTBOX_MAX_ATTEMPTS
+        value: 5
+      - key: OUTBOX_STALE_AFTER
+        value: 5m

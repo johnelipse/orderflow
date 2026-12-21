@@ -19,9 +19,21 @@ const tokenByteLength = 32
 
 // CookieConfig describes the browser cookie used to carry a session token.
 type CookieConfig struct {
-	Name   string
-	Secure bool
-	Domain string
+	Name     string
+	Secure   bool
+	Domain   string
+	SameSite string
+}
+
+func (cfg CookieConfig) sameSite() http.SameSite {
+	switch strings.ToLower(strings.TrimSpace(cfg.SameSite)) {
+	case "strict":
+		return http.SameSiteStrictMode
+	case "none":
+		return http.SameSiteNoneMode
+	default:
+		return http.SameSiteLaxMode
+	}
 }
 
 // GenerateToken returns a cryptographically random, URL-safe session token.
@@ -112,7 +124,7 @@ func SetSessionCookie(c *gin.Context, cfg CookieConfig, token string, ttl time.D
 		Expires:  time.Now().Add(ttl),
 		HttpOnly: true,
 		Secure:   cfg.Secure,
-		SameSite: http.SameSiteLaxMode,
+		SameSite: cfg.sameSite(),
 	})
 }
 
@@ -127,6 +139,6 @@ func ClearSessionCookie(c *gin.Context, cfg CookieConfig) {
 		Expires:  time.Unix(1, 0),
 		HttpOnly: true,
 		Secure:   cfg.Secure,
-		SameSite: http.SameSiteLaxMode,
+		SameSite: cfg.sameSite(),
 	})
 }

@@ -2,6 +2,8 @@ package main
 
 import (
 	"fmt"
+	"os"
+
 	"github/johnelipse/orderflow/config"
 	"github/johnelipse/orderflow/initiallizers"
 	"github/johnelipse/orderflow/models"
@@ -9,9 +11,9 @@ import (
 
 func init() {
 	confg, err := config.Load()
-
 	if err != nil {
-		fmt.Println("Failed to load the env file")
+		fmt.Println("Failed to load configuration:", err)
+		os.Exit(1)
 	}
 
 	initiallizers.ConnectionFunction(confg)
@@ -40,10 +42,10 @@ func main() {
 		&models.OutboxEvent{},
 		&models.IdempotencyKey{},
 	)
-
 	if err != nil {
-		fmt.Println("Failed to create migrations")
+		fmt.Println("Failed to run migrations:", err)
+		os.Exit(1)
 	}
 
-	fmt.Println("Migrations completed successfully✅.")
+	fmt.Println("Migrations completed successfully.")
 }

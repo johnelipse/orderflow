@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/joho/godotenv"
@@ -33,6 +34,7 @@ type Config struct {
 	SessionTTL        time.Duration
 	CookieSecure      bool
 	CookieDomain      string
+	CookieSameSite    string
 
 	// RedisURL string
 
@@ -72,6 +74,36 @@ func Load() (*Config, error) {
 			return nil, fmt.Errorf("invalid COOKIE_SECURE: %w", err)
 		}
 		cookieSecure = parsedSecure
+	}
+	cookieSameSite := strings.ToLower(strings.TrimSpace(getEnv("COOKIE_SAMESITE", "lax")))
+	if cookieSameSite != "lax" && cookieSameSite != "strict" && cookieSameSite != "none" {
+		return nil, fmt.Errorf("COOKIE_SAMESITE must be one of lax, strict, or none")
+	}
+	if cookieSameSite == "none" && !cookieSecure {
+		return nil, fmt.Errorf("COOKIE_SAMESITE=none requires COOKIE_SECURE=true")
+	}
+
+	dbUrl := getEnv("DATABASEURL", "")
+	if dbUrl == "" {
+		// Render provides DATABASE_URL for managed Postgres instances.
+		dbUrl = getEnv("DATABASE_URL", "")
+	}
+	if dbUrl == "" {
+		host := getEnv("PGHOST", "")
+		if host != "" {
+			dbUrl = fmt.Sprintf(
+				"postgres://%s:%s@%s:%s/%s?sslmode=%s",
+				getEnv("PGUSER", "postgres"),
+				getEnv("PGPASSWORD", ""),
+				host,
+				getEnv("PGPORT", "5432"),
+				getEnv("PGDATABASE", "orderflow"),
+				getEnv("PGSSLMODE", "disable"),
+			)
+		}
+	}
+	if dbUrl == "" {
+		return nil, fmt.Errorf("DATABASEURL or DATABASE_URL (or PGHOST/PGUSER/PGPASSWORD/PGDATABASE) is required")
 	}
 
 	outboxEnabled := true
@@ -119,9 +151,9 @@ func Load() (*Config, error) {
 		PostgresUser:     getEnv("PGUSER", "postgres"),
 		PostgresPassword: getEnv("PGPASSWORD", "postgres"),
 		PostgresDB:       getEnv("PGDATABASE", "neondb"),
-		PostgresPort:     getEnv("POSTGRES_PORT", "5432"),
+		PostgresPort:     getEnv("PGPORT", "5432"),
 		PostgresSSLMode:  getEnv("PGSSLMODE", "disable"),
-		Databaseurl:      getEnv("DATABASEURL", "PGHOST"),
+		Databaseurl:      dbUrl,
 
 		JWTSecret: jwtSecret,
 		// JWTAccessExpiry:  accessExpiry,
@@ -131,6 +163,7 @@ func Load() (*Config, error) {
 		SessionTTL:        sessionTTL,
 		CookieSecure:      cookieSecure,
 		CookieDomain:      getEnv("COOKIE_DOMAIN", ""),
+		CookieSameSite:    cookieSameSite,
 
 		// RedisURL: getEnv("REDIS_URL", "redis://localhost:6379"),
 
@@ -148,12 +181,8 @@ func Load() (*Config, error) {
 	}
 
 	// --- Required-field validation ---
-	if cfg.PostgresPassword == "" {
-		return nil, fmt.Errorf("POSTGRES_PASSWORD is required")
-	}
-	// if cfg.JWTSecret == "" {
-	// 	return nil, fmt.Errorf("SECRET_KEY is required")
-	// }
+	// Database connectivity is validated when the connection is opened. A
+	// Render-style DATABASE_URL is enough; individual PG* values are optional.
 
 	return cfg, nil
 }

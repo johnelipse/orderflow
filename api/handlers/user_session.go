@@ -67,9 +67,10 @@ func Logout(c *gin.Context) {
 	}
 
 	cookieCfg := auth.CookieConfig{
-		Name:   cfg.SessionCookieName,
-		Secure: cfg.CookieSecure,
-		Domain: cfg.CookieDomain,
+		Name:     cfg.SessionCookieName,
+		Secure:   cfg.CookieSecure,
+		Domain:   cfg.CookieDomain,
+		SameSite: cfg.CookieSameSite,
 	}
 
 	if token, err := c.Cookie(cfg.SessionCookieName); err == nil {

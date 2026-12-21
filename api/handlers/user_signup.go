@@ -109,9 +109,10 @@ func SignUpWithToken(c *gin.Context) {
 	}
 
 	auth.SetSessionCookie(c, auth.CookieConfig{
-		Name:   cfg.SessionCookieName,
-		Secure: cfg.CookieSecure,
-		Domain: cfg.CookieDomain,
+		Name:     cfg.SessionCookieName,
+		Secure:   cfg.CookieSecure,
+		Domain:   cfg.CookieDomain,
+		SameSite: cfg.CookieSameSite,
 	}, token, cfg.SessionTTL)
 
 	c.JSON(http.StatusCreated, initiallizers.SuccessResponse{

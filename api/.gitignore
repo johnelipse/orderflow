@@ -5,6 +5,7 @@
 
 # Air / local build artifacts
 tmp/
+bin/
 build-errors.log
 *.exe
 *.exe~
