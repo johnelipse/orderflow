@@ -1,0 +1,3029 @@
+basePath: /api/v1
+definitions:
+  catalog.CategoriesResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/modeltypes.CategoryResponse'
+        type: array
+      message:
+        example: Categories fetched successfully.
+        type: string
+      meta:
+        $ref: '#/definitions/modeltypes.PaginationMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  catalog.CategoryResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.CategoryResponse'
+      message:
+        example: Category created successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  catalog.CreateProductResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.ProductResponse'
+      message:
+        example: Product created successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  catalog.ProductDetailResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.ProductResponse'
+      message:
+        example: Product fetched successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  catalog.ProductsResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/modeltypes.ProductResponse'
+        type: array
+      message:
+        example: Products fetched successfully.
+        type: string
+      meta:
+        $ref: '#/definitions/modeltypes.PaginationMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  catalog.UpdateProductResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.ProductResponse'
+      message:
+        example: Product updated successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  handlers.AdjustStockRequest:
+    properties:
+      delta:
+        type: integer
+      product_id:
+        type: integer
+      reason:
+        type: string
+    required:
+    - delta
+    - product_id
+    type: object
+  handlers.CustomerListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/modeltypes.CustomerResponse'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/modeltypes.PaginationMeta'
+      success:
+        type: boolean
+    type: object
+  handlers.CustomerResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.CustomerResponse'
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  handlers.HealthResponse:
+    properties:
+      message:
+        type: string
+      status:
+        type: string
+    type: object
+  handlers.InventoryItemResponse:
+    properties:
+      low_stock:
+        type: boolean
+      product_id:
+        type: integer
+      product_name:
+        type: string
+      quantity:
+        type: integer
+      reorder_level:
+        type: integer
+      reserved:
+        type: integer
+      sku:
+        type: string
+    type: object
+  handlers.InventoryListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/handlers.InventoryItemResponse'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/modeltypes.PaginationMeta'
+      success:
+        type: boolean
+    type: object
+  handlers.LowStockItem:
+    properties:
+      product_id:
+        type: integer
+      product_name:
+        type: string
+      quantity:
+        type: integer
+      reserved:
+        type: integer
+      sku:
+        type: string
+      threshold:
+        type: integer
+    type: object
+  handlers.LowStockResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/handlers.LowStockItem'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/modeltypes.PaginationMeta'
+      success:
+        type: boolean
+    type: object
+  handlers.MeResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.UserResponse'
+      message:
+        example: Current user fetched successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  handlers.MovementDetail:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: string
+      id:
+        type: integer
+      product_id:
+        type: integer
+      quantity:
+        type: integer
+      reason:
+        type: string
+      type:
+        type: string
+    type: object
+  handlers.MovementHistoryResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/handlers.MovementDetail'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/modeltypes.PaginationMeta'
+      success:
+        type: boolean
+    type: object
+  handlers.OrderListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/modeltypes.OrderResponse'
+        type: array
+      message:
+        type: string
+      meta:
+        $ref: '#/definitions/modeltypes.PaginationMeta'
+      success:
+        type: boolean
+    type: object
+  handlers.OrderResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.OrderResponse'
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  handlers.SignInResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.UserResponse'
+      message:
+        example: Signed in successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  handlers.SignUpResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.UserResponse'
+      message:
+        example: Account created successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  initiallizers.ErrorResponse:
+    properties:
+      error:
+        type: string
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  initiallizers.SuccessResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  modeltypes.AcceptInvitationRequest:
+    properties:
+      token:
+        type: string
+    required:
+    - token
+    type: object
+  modeltypes.AcceptInvitationResponse:
+    properties:
+      name:
+        type: string
+      role:
+        $ref: '#/definitions/modeltypes.MemberRole'
+      slug:
+        type: string
+      status:
+        $ref: '#/definitions/modeltypes.MemberStatus'
+      tenant_id:
+        type: integer
+    type: object
+  modeltypes.CategoryResponse:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      parent_id:
+        type: integer
+      tenant_id:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  modeltypes.CreateCategoryRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      parent_id:
+        type: integer
+    required:
+    - name
+    type: object
+  modeltypes.CreateCustomerRequest:
+    properties:
+      address:
+        maxLength: 500
+        type: string
+      email:
+        maxLength: 254
+        type: string
+      name:
+        maxLength: 150
+        minLength: 2
+        type: string
+      notes:
+        maxLength: 2000
+        type: string
+      phone:
+        maxLength: 50
+        type: string
+    required:
+    - name
+    type: object
+  modeltypes.CreateOrderItemRequest:
+    properties:
+      discount_amount:
+        minimum: 0
+        type: integer
+      product_id:
+        type: integer
+      quantity:
+        type: integer
+    required:
+    - product_id
+    - quantity
+    type: object
+  modeltypes.CreateOrderRequest:
+    properties:
+      customer_id:
+        type: integer
+      discount_amount:
+        minimum: 0
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/modeltypes.CreateOrderItemRequest'
+        minItems: 1
+        type: array
+      notes:
+        maxLength: 2000
+        type: string
+      payment_status:
+        allOf:
+        - $ref: '#/definitions/modeltypes.PaymentStatus'
+        enum:
+        - unpaid
+        - paid
+        - partial
+        - refunded
+      status:
+        allOf:
+        - $ref: '#/definitions/modeltypes.OrderStatus'
+        enum:
+        - pending
+        - confirmed
+        - processing
+        - completed
+      tax_amount:
+        minimum: 0
+        type: integer
+    required:
+    - items
+    type: object
+  modeltypes.CreateProductRequest:
+    properties:
+      category_id:
+        type: integer
+      cost_price_minor:
+        minimum: 0
+        type: integer
+      description:
+        maxLength: 2000
+        type: string
+      low_stock_threshold:
+        minimum: 0
+        type: integer
+      name:
+        maxLength: 200
+        minLength: 2
+        type: string
+      price_minor:
+        minimum: 0
+        type: integer
+      sku:
+        maxLength: 80
+        type: string
+      track_inventory:
+        type: boolean
+    required:
+    - name
+    - sku
+    type: object
+  modeltypes.CreateTenantRequest:
+    properties:
+      currency:
+        type: string
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      timezone:
+        maxLength: 64
+        type: string
+    required:
+    - name
+    type: object
+  modeltypes.CreateTenantResponse:
+    properties:
+      currency:
+        type: string
+      name:
+        type: string
+      role:
+        $ref: '#/definitions/modeltypes.MemberRole'
+      slug:
+        type: string
+      status:
+        $ref: '#/definitions/modeltypes.TenantStatus'
+      tenant_id:
+        type: integer
+      timezone:
+        type: string
+    type: object
+  modeltypes.CreateUserRequest:
+    properties:
+      email:
+        type: string
+      image:
+        type: string
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      password:
+        maxLength: 72
+        minLength: 6
+        type: string
+    required:
+    - email
+    - name
+    - password
+    type: object
+  modeltypes.CustomerResponse:
+    properties:
+      address:
+        type: string
+      archived_at:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      notes:
+        type: string
+      phone:
+        type: string
+      tenant_id:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  modeltypes.InvitationStatus:
+    enum:
+    - pending
+    - accepted
+    - expired
+    - revoked
+    type: string
+    x-enum-varnames:
+    - InvitationPending
+    - InvitationAccepted
+    - InvitationExpired
+    - InvitationRevoked
+  modeltypes.InviteMemberRequest:
+    properties:
+      email:
+        type: string
+      role:
+        allOf:
+        - $ref: '#/definitions/modeltypes.MemberRole'
+        enum:
+        - owner
+        - admin
+        - manager
+        - staff
+    required:
+    - email
+    - role
+    type: object
+  modeltypes.InviteMemberResponse:
+    properties:
+      email:
+        type: string
+      expires_at:
+        type: string
+      invitation_id:
+        type: integer
+      role:
+        $ref: '#/definitions/modeltypes.MemberRole'
+      status:
+        $ref: '#/definitions/modeltypes.InvitationStatus'
+      tenant_id:
+        type: integer
+      token:
+        description: Token is only returned outside production until email delivery
+          is wired up.
+        type: string
+    type: object
+  modeltypes.LoginUserRequest:
+    properties:
+      email:
+        type: string
+      password:
+        maxLength: 72
+        minLength: 6
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  modeltypes.MemberRole:
+    enum:
+    - owner
+    - admin
+    - manager
+    - staff
+    type: string
+    x-enum-varnames:
+    - RoleOwner
+    - RoleAdmin
+    - RoleManager
+    - RoleStaff
+  modeltypes.MemberStatus:
+    enum:
+    - active
+    - pending
+    - removed
+    type: string
+    x-enum-varnames:
+    - MemberActive
+    - MemberPending
+    - MemberRemoved
+  modeltypes.OrderItemResponse:
+    properties:
+      discount_amount:
+        type: integer
+      id:
+        type: integer
+      order_id:
+        type: integer
+      product_id:
+        type: integer
+      product_name:
+        type: string
+      quantity:
+        type: integer
+      sku:
+        type: string
+      tenant_id:
+        type: integer
+      total_price:
+        type: integer
+      unit_price:
+        type: integer
+    type: object
+  modeltypes.OrderResponse:
+    properties:
+      created_at:
+        type: string
+      created_by:
+        type: integer
+      currency:
+        type: string
+      customer_id:
+        type: integer
+      customer_name:
+        type: string
+      discount_amount:
+        type: integer
+      history:
+        items:
+          $ref: '#/definitions/modeltypes.OrderStatusHistoryResponse'
+        type: array
+      id:
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/modeltypes.OrderItemResponse'
+        type: array
+      notes:
+        type: string
+      order_number:
+        type: string
+      payment_status:
+        $ref: '#/definitions/modeltypes.PaymentStatus'
+      status:
+        $ref: '#/definitions/modeltypes.OrderStatus'
+      subtotal:
+        type: integer
+      tax_amount:
+        type: integer
+      tenant_id:
+        type: integer
+      total_amount:
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  modeltypes.OrderStatus:
+    enum:
+    - pending
+    - confirmed
+    - processing
+    - completed
+    - cancelled
+    type: string
+    x-enum-varnames:
+    - OrderPending
+    - OrderConfirmed
+    - OrderProcessing
+    - OrderCompleted
+    - OrderCancelled
+  modeltypes.OrderStatusHistoryResponse:
+    properties:
+      changed_by:
+        type: integer
+      comment:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: integer
+      new_status:
+        $ref: '#/definitions/modeltypes.OrderStatus'
+      old_status:
+        $ref: '#/definitions/modeltypes.OrderStatus'
+    type: object
+  modeltypes.PaginationMeta:
+    properties:
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+    type: object
+  modeltypes.PaymentStatus:
+    enum:
+    - unpaid
+    - paid
+    - partial
+    - refunded
+    type: string
+    x-enum-varnames:
+    - PaymentUnpaid
+    - PaymentPaid
+    - PaymentPartial
+    - PaymentRefunded
+  modeltypes.ProductResponse:
+    properties:
+      category_id:
+        type: integer
+      cost_price_minor:
+        type: integer
+      created_at:
+        type: string
+      description:
+        type: string
+      id:
+        type: integer
+      low_stock_threshold:
+        type: integer
+      name:
+        type: string
+      price_minor:
+        type: integer
+      sku:
+        type: string
+      status:
+        $ref: '#/definitions/modeltypes.ProductStatus'
+      tenant_id:
+        type: integer
+      track_inventory:
+        type: boolean
+      updated_at:
+        type: string
+    type: object
+  modeltypes.ProductStatus:
+    enum:
+    - active
+    - draft
+    - archived
+    type: string
+    x-enum-varnames:
+    - ProductActive
+    - ProductDraft
+    - ProductArchived
+  modeltypes.TenantMemberResponse:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      joined_at:
+        type: string
+      name:
+        type: string
+      role:
+        $ref: '#/definitions/modeltypes.MemberRole'
+      status:
+        $ref: '#/definitions/modeltypes.MemberStatus'
+      tenant_id:
+        type: integer
+      user_id:
+        type: integer
+    type: object
+  modeltypes.TenantStatus:
+    enum:
+    - active
+    - suspended
+    type: string
+    x-enum-varnames:
+    - TenantActive
+    - TenantSuspended
+  modeltypes.UpdateCategoryRequest:
+    properties:
+      description:
+        maxLength: 500
+        type: string
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      parent_id:
+        description: ParentID moves the category. Send 0 to make it a root category.
+        type: integer
+    type: object
+  modeltypes.UpdateCustomerRequest:
+    properties:
+      address:
+        maxLength: 500
+        type: string
+      email:
+        maxLength: 254
+        type: string
+      name:
+        maxLength: 150
+        minLength: 2
+        type: string
+      notes:
+        maxLength: 2000
+        type: string
+      phone:
+        maxLength: 50
+        type: string
+    type: object
+  modeltypes.UpdateMemberRequest:
+    properties:
+      role:
+        allOf:
+        - $ref: '#/definitions/modeltypes.MemberRole'
+        enum:
+        - owner
+        - admin
+        - manager
+        - staff
+    required:
+    - role
+    type: object
+  modeltypes.UpdateOrderStatusRequest:
+    properties:
+      comment:
+        maxLength: 500
+        type: string
+      payment_status:
+        allOf:
+        - $ref: '#/definitions/modeltypes.PaymentStatus'
+        enum:
+        - unpaid
+        - paid
+        - partial
+        - refunded
+      status:
+        allOf:
+        - $ref: '#/definitions/modeltypes.OrderStatus'
+        enum:
+        - pending
+        - confirmed
+        - processing
+        - completed
+        - cancelled
+    required:
+    - status
+    type: object
+  modeltypes.UpdateProductRequest:
+    properties:
+      category_id:
+        type: integer
+      cost_price_minor:
+        minimum: 0
+        type: integer
+      description:
+        maxLength: 2000
+        type: string
+      low_stock_threshold:
+        minimum: 0
+        type: integer
+      name:
+        maxLength: 200
+        minLength: 2
+        type: string
+      price_minor:
+        minimum: 0
+        type: integer
+      sku:
+        maxLength: 80
+        type: string
+      status:
+        allOf:
+        - $ref: '#/definitions/modeltypes.ProductStatus'
+        enum:
+        - active
+        - draft
+        - archived
+      track_inventory:
+        type: boolean
+    type: object
+  modeltypes.UpdateTenantRequest:
+    properties:
+      currency:
+        type: string
+      name:
+        maxLength: 100
+        minLength: 2
+        type: string
+      timezone:
+        maxLength: 64
+        type: string
+    type: object
+  modeltypes.UpdateTenantResponse:
+    properties:
+      currency:
+        type: string
+      name:
+        type: string
+      slug:
+        type: string
+      status:
+        $ref: '#/definitions/modeltypes.TenantStatus'
+      tenant_id:
+        type: integer
+      timezone:
+        type: string
+    type: object
+  modeltypes.UserResponse:
+    properties:
+      created_at:
+        type: string
+      email:
+        type: string
+      id:
+        type: integer
+      image:
+        type: string
+      name:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  modeltypes.UserTenantResponse:
+    properties:
+      currency:
+        type: string
+      id:
+        type: integer
+      name:
+        type: string
+      role:
+        $ref: '#/definitions/modeltypes.MemberRole'
+      slug:
+        type: string
+      status:
+        $ref: '#/definitions/modeltypes.TenantStatus'
+      timezone:
+        type: string
+    type: object
+  tenants.AcceptInvitationResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.AcceptInvitationResponse'
+      message:
+        example: Invitation accepted successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  tenants.AllTenantsResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/modeltypes.UserTenantResponse'
+        type: array
+      message:
+        example: Tenants fetched successfully.
+        type: string
+      meta:
+        $ref: '#/definitions/modeltypes.PaginationMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  tenants.InviteMemberResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.InviteMemberResponse'
+      message:
+        example: Invitation created successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  tenants.RevokeInvitationResponse:
+    properties:
+      data:
+        $ref: '#/definitions/tenants.TenantInvitationResponse'
+      message:
+        example: Invitation revoked successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  tenants.TenantDetailResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.UserTenantResponse'
+      message:
+        example: Tenant fetched successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  tenants.TenantInvitationResponse:
+    properties:
+      accepted_at:
+        type: string
+      created_at:
+        type: string
+      email:
+        type: string
+      expires_at:
+        type: string
+      id:
+        type: integer
+      invited_by:
+        type: string
+      role:
+        $ref: '#/definitions/modeltypes.MemberRole'
+      status:
+        $ref: '#/definitions/modeltypes.InvitationStatus'
+      tenant_id:
+        type: integer
+    type: object
+  tenants.TenantInvitationsResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/tenants.TenantInvitationResponse'
+        type: array
+      message:
+        example: Invitations fetched successfully.
+        type: string
+      meta:
+        $ref: '#/definitions/modeltypes.PaginationMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  tenants.TenantMembersResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/modeltypes.TenantMemberResponse'
+        type: array
+      message:
+        example: Members fetched successfully.
+        type: string
+      meta:
+        $ref: '#/definitions/modeltypes.PaginationMeta'
+      success:
+        example: true
+        type: boolean
+    type: object
+  tenants.TenantResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.CreateTenantResponse'
+      message:
+        example: Tenant created successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  tenants.UpdateMemberResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.TenantMemberResponse'
+      message:
+        example: Member updated successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  tenants.UpdateTenantResponse:
+    properties:
+      data:
+        $ref: '#/definitions/modeltypes.UpdateTenantResponse'
+      message:
+        example: Tenant updated successfully.
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+info:
+  contact: {}
+  description: |-
+    API documentation for OrderFlow.
+    Authentication uses the HttpOnly orderflow_session cookie.
+  title: OrderFlow API
+  version: "1.0"
+paths:
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Verifies the email and password and starts a server-side session.
+        The raw session token is sent only as an HttpOnly cookie.
+      parameters:
+      - description: User login details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.LoginUserRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.SignInResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      summary: Login to your user account
+      tags:
+      - auth
+  /auth/logout:
+    post:
+      description: Revokes the current server-side session and clears the session
+        cookie.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/initiallizers.SuccessResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Log out the current session
+      tags:
+      - auth
+  /auth/me:
+    get:
+      description: Returns the account attached to the current session cookie.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.MeResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Get the current user
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Registers a new user account. The password is hashed with bcrypt.
+      parameters:
+      - description: User registration details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/handlers.SignUpResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      summary: Create a new user account
+      tags:
+      - auth
+  /health:
+    get:
+      description: Checks whether the API is running
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.HealthResponse'
+      summary: Check API health
+      tags:
+      - Health
+  /invitations/accept:
+    post:
+      consumes:
+      - application/json
+      description: Accepts a pending invitation for the authenticated user's email
+        address.
+      parameters:
+      - description: Invitation token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.AcceptInvitationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tenants.AcceptInvitationResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Accept a tenant invitation
+      tags:
+      - Invitations
+  /tenants:
+    get:
+      description: Returns only tenants where the authenticated user has an active
+        membership.
+      parameters:
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tenants.AllTenantsResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Get the current user's tenants
+      tags:
+      - Tenants
+    post:
+      consumes:
+      - application/json
+      description: Creates a tenant for the authenticated user and makes them its
+        owner.
+      parameters:
+      - description: Tenant details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.CreateTenantRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/tenants.TenantResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Create a tenant
+      tags:
+      - Tenants
+  /tenants/{tenantID}:
+    get:
+      description: Returns a tenant only when the authenticated user is an active
+        member.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tenants.TenantDetailResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Get a tenant
+      tags:
+      - Tenants
+    patch:
+      consumes:
+      - application/json
+      description: Updates a tenant. The authenticated user must be an active owner
+        or admin.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Tenant fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.UpdateTenantRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tenants.UpdateTenantResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Update a tenant
+      tags:
+      - Tenants
+  /tenants/{tenantID}/analytics/export/orders:
+    get:
+      description: Downloads one row per order in the date range. Monetary columns
+        are integer minor units. gross_sales_minor is the order subtotal before discounts,
+        discounts_minor is the order-level discount, tax_minor is order tax and net_sales_minor
+        is the stored order total.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Start date (YYYY-MM-DD, UTC)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD, UTC, inclusive)
+        in: query
+        name: end_date
+        type: string
+      - description: Optional order status filter
+        in: query
+        name: status
+        type: string
+      produces:
+      - text/csv
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Export orders as CSV
+      tags:
+      - Analytics
+  /tenants/{tenantID}/analytics/export/products:
+    get:
+      description: |-
+        Downloads units sold and item revenue for products sold on completed orders in the date range, grouped by product and order currency.
+        Units and revenue are aggregated from order item snapshots. item_revenue_minor is the sum of line totals after line-level discounts, in integer minor units.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Start date (YYYY-MM-DD, UTC)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD, UTC, inclusive)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - text/csv
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Export product performance as CSV
+      tags:
+      - Analytics
+  /tenants/{tenantID}/analytics/export/sales:
+    get:
+      description: |-
+        Downloads daily sales aggregated by date and currency for completed orders.
+        Monetary columns are integer minor units. gross_sales_minor is order subtotal before discounts, discounts_minor is the order-level discount, tax_minor is order tax, net_sales_minor is the stored order total, and average_order_value_minor is net_sales_minor divided by completed_orders.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Start date (YYYY-MM-DD, UTC)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD, UTC, inclusive)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - text/csv
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Export completed sales summary as CSV
+      tags:
+      - Analytics
+  /tenants/{tenantID}/analytics/orders:
+    get:
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/initiallizers.SuccessResponse'
+      security:
+      - CookieAuth: []
+      summary: Get order statistics
+      tags:
+      - Analytics
+  /tenants/{tenantID}/analytics/overview:
+    get:
+      description: Returns summary cards.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/initiallizers.SuccessResponse'
+      security:
+      - CookieAuth: []
+      summary: Get analytics overview for a tenant
+      tags:
+      - Analytics
+  /tenants/{tenantID}/analytics/products:
+    get:
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Max results (default 10, max 50)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/initiallizers.SuccessResponse'
+      security:
+      - CookieAuth: []
+      summary: Get product performance analytics
+      tags:
+      - Analytics
+  /tenants/{tenantID}/analytics/sales:
+    get:
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Start date (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: End date (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/initiallizers.SuccessResponse'
+      security:
+      - CookieAuth: []
+      summary: Get sales time series
+      tags:
+      - Analytics
+  /tenants/{tenantID}/categories:
+    get:
+      description: Returns the categories of a tenant. The authenticated user must
+        be an active member.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/catalog.CategoriesResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: List tenant categories
+      tags:
+      - Categories
+    post:
+      consumes:
+      - application/json
+      description: Creates a category. The authenticated user must be an active owner,
+        admin or manager.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Category details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.CreateCategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/catalog.CategoryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Create a tenant category
+      tags:
+      - Categories
+  /tenants/{tenantID}/categories/{categoryID}:
+    patch:
+      consumes:
+      - application/json
+      description: |-
+        Updates a category. Send parent_id 0 to make it a root category.
+        The authenticated user must be an active owner, admin or manager.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Category ID
+        in: path
+        name: categoryID
+        required: true
+        type: integer
+      - description: Category fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.UpdateCategoryRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/catalog.CategoryResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Update a tenant category
+      tags:
+      - Categories
+  /tenants/{tenantID}/customers:
+    get:
+      description: |-
+        Returns paginated customers for a tenant. Archived customers are excluded unless status=archived or status=all.
+        The authenticated user must be an active member.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Search by name, email or phone
+        in: query
+        name: search
+        type: string
+      - description: Filter by status (active, archived, all)
+        in: query
+        name: status
+        type: string
+      - description: Sort by name or created_at (default name)
+        in: query
+        name: sort
+        type: string
+      - description: Sort direction asc or desc
+        in: query
+        name: direction
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.CustomerListResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: List and search tenant customers
+      tags:
+      - Customers
+    post:
+      consumes:
+      - application/json
+      description: Creates a tenant-scoped customer. The authenticated user must be
+        an active owner, admin or manager.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Customer details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.CreateCustomerRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/handlers.CustomerResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Create a tenant customer
+      tags:
+      - Customers
+  /tenants/{tenantID}/customers/{customerID}:
+    delete:
+      description: |-
+        Archives a customer instead of deleting it so historical orders keep their reference. This is idempotent.
+        The authenticated user must be an active owner, admin or manager.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Customer ID
+        in: path
+        name: customerID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.CustomerResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Archive a tenant customer
+      tags:
+      - Customers
+    get:
+      description: |-
+        Returns a customer belonging to the tenant, including archived customers.
+        The authenticated user must be an active member.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Customer ID
+        in: path
+        name: customerID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.CustomerResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Get a tenant customer
+      tags:
+      - Customers
+    patch:
+      consumes:
+      - application/json
+      description: |-
+        Updates a customer belonging to the tenant. Send an empty string to clear optional contact fields.
+        The authenticated user must be an active owner, admin or manager.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Customer ID
+        in: path
+        name: customerID
+        required: true
+        type: integer
+      - description: Customer fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.UpdateCustomerRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.CustomerResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Update a tenant customer
+      tags:
+      - Customers
+  /tenants/{tenantID}/customers/{customerID}/orders:
+    get:
+      description: |-
+        Returns paginated orders placed by a tenant customer.
+        The authenticated user must be an active member.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Customer ID
+        in: path
+        name: customerID
+        required: true
+        type: integer
+      - description: Page number (default 20)
+        in: query
+        name: page
+        type: integer
+      - description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.OrderListResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: List a customer's order history
+      tags:
+      - Customers
+  /tenants/{tenantID}/customers/{customerID}/restore:
+    post:
+      description: |-
+        Clears the archive timestamp so the customer can be used on new orders again. This is idempotent.
+        The authenticated user must be an active owner, admin or manager.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Customer ID
+        in: path
+        name: customerID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.CustomerResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Restore a tenant customer
+      tags:
+      - Customers
+  /tenants/{tenantID}/inventory:
+    get:
+      description: Returns inventory levels for products in a tenant.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.InventoryListResponse'
+      security:
+      - CookieAuth: []
+      summary: List tenant inventory
+      tags:
+      - Inventory
+  /tenants/{tenantID}/inventory/adjustments:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Stock adjustment details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/handlers.AdjustStockRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/initiallizers.SuccessResponse'
+      security:
+      - CookieAuth: []
+      summary: Adjust stock level
+      tags:
+      - Inventory
+  /tenants/{tenantID}/inventory/low-stock:
+    get:
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.LowStockResponse'
+      security:
+      - CookieAuth: []
+      summary: List low-stock products
+      tags:
+      - Inventory
+  /tenants/{tenantID}/inventory/movements:
+    get:
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Filter by product ID
+        in: query
+        name: product_id
+        type: integer
+      - description: Filter by movement type
+        in: query
+        name: type
+        type: string
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.MovementHistoryResponse'
+      security:
+      - CookieAuth: []
+      summary: List stock movement history
+      tags:
+      - Inventory
+  /tenants/{tenantID}/invitations:
+    get:
+      description: Returns invitations for a tenant. The authenticated user must be
+        an active owner or admin.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Filter by status (pending, accepted, expired, revoked, all).
+          Defaults to all.
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tenants.TenantInvitationsResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: List tenant invitations
+      tags:
+      - Tenants
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Creates a pending invitation for an email address. Owners may invite any role; admins may invite manager or staff only.
+        Outside production the raw invitation token is returned in the response until email delivery is configured.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Invitation details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.InviteMemberRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/tenants.InviteMemberResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Invite a tenant member
+      tags:
+      - Tenants
+  /tenants/{tenantID}/invitations/{invitationID}/revoke:
+    post:
+      description: Revokes a pending invitation. The authenticated user must be an
+        active owner or admin.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Invitation ID
+        in: path
+        name: invitationID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tenants.RevokeInvitationResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Revoke a tenant invitation
+      tags:
+      - Tenants
+  /tenants/{tenantID}/members:
+    get:
+      description: Returns members of a tenant. The authenticated user must be an
+        active member.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Filter by member status (active, pending, removed). Defaults
+          to active.
+        in: query
+        name: status
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tenants.TenantMembersResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: List tenant members
+      tags:
+      - Tenants
+  /tenants/{tenantID}/members/{memberID}:
+    delete:
+      description: |-
+        Removes an active membership. Owners may remove any member; admins may remove manager and staff only.
+        A tenant must always keep at least one owner. Members may remove themselves unless they are the last owner.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Membership ID
+        in: path
+        name: memberID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/initiallizers.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Remove a tenant member
+      tags:
+      - Tenants
+    patch:
+      consumes:
+      - application/json
+      description: |-
+        Changes a member's role. Actors must be an active owner or admin. Owners may manage any role; admins may manage manager and staff only.
+        You cannot change your own role.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Membership ID
+        in: path
+        name: memberID
+        required: true
+        type: integer
+      - description: New role
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.UpdateMemberRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/tenants.UpdateMemberResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Change a tenant member's role
+      tags:
+      - Tenants
+  /tenants/{tenantID}/orders:
+    get:
+      description: Returns paginated orders for an active member of the tenant.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Page number (default 20)
+        in: query
+        name: page
+        type: integer
+      - description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Filter by order status
+        in: query
+        name: status
+        type: string
+      - description: Filter by payment status
+        in: query
+        name: payment_status
+        type: string
+      - description: Search by order number
+        in: query
+        name: search
+        type: string
+      - description: Created at on or after (YYYY-MM-DD)
+        in: query
+        name: start_date
+        type: string
+      - description: Created at on or before (YYYY-MM-DD)
+        in: query
+        name: end_date
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.OrderListResponse'
+      security:
+      - CookieAuth: []
+      summary: List tenant orders
+      tags:
+      - Orders
+    post:
+      consumes:
+      - application/json
+      description: Creates an order with product lines. Prices are taken from tenant
+        products; stock is reserved or consumed atomically.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Order details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.CreateOrderRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/handlers.OrderResponse'
+      security:
+      - CookieAuth: []
+      summary: Create an order
+      tags:
+      - Orders
+  /tenants/{tenantID}/orders/{orderID}:
+    get:
+      description: Returns order details, items and status history to an active member
+        of the tenant.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Order ID
+        in: path
+        name: orderID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.OrderResponse'
+      security:
+      - CookieAuth: []
+      summary: Get an order
+      tags:
+      - Orders
+  /tenants/{tenantID}/orders/{orderID}/status:
+    patch:
+      consumes:
+      - application/json
+      description: Updates an order status and payment status, records history and
+        applies stock movements atomically.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Order ID
+        in: path
+        name: orderID
+        required: true
+        type: integer
+      - description: New status
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.UpdateOrderStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handlers.OrderResponse'
+      security:
+      - CookieAuth: []
+      summary: Update an order status
+      tags:
+      - Orders
+  /tenants/{tenantID}/products:
+    get:
+      description: |-
+        Returns products for a tenant. Archived products are excluded unless status=archived is requested.
+        The authenticated user must be an active member.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Page number (default 1)
+        in: query
+        name: page
+        type: integer
+      - description: Page size (default 20, max 100)
+        in: query
+        name: limit
+        type: integer
+      - description: Search by name or SKU
+        in: query
+        name: search
+        type: string
+      - description: Filter by status (active, draft, archived)
+        in: query
+        name: status
+        type: string
+      - description: Filter by category ID
+        in: query
+        name: category_id
+        type: integer
+      - description: Sort by name, created_at or price_minor (default created_at)
+        in: query
+        name: sort
+        type: string
+      - description: Sort direction asc or desc (default desc)
+        in: query
+        name: direction
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/catalog.ProductsResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: List and search tenant products
+      tags:
+      - Products
+    post:
+      consumes:
+      - application/json
+      description: |-
+        Creates a product. Prices are integer minor units in the tenant currency.
+        The authenticated user must be an active owner, admin or manager.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Product details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/catalog.CreateProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Create a tenant product
+      tags:
+      - Products
+  /tenants/{tenantID}/products/{productID}:
+    delete:
+      description: |-
+        Archives a product instead of deleting it. This is idempotent.
+        The authenticated user must be an active owner, admin or manager.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Product ID
+        in: path
+        name: productID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/catalog.ProductDetailResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Archive a tenant product
+      tags:
+      - Products
+    get:
+      description: Returns a product only when it belongs to the tenant and the user
+        is an active member.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Product ID
+        in: path
+        name: productID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/catalog.ProductDetailResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Get a tenant product
+      tags:
+      - Products
+    patch:
+      consumes:
+      - application/json
+      description: |-
+        Updates a product. Send category_id 0 to remove the category. Set status active to restore an archived product.
+        The authenticated user must be an active owner, admin or manager.
+      parameters:
+      - description: Tenant ID
+        in: path
+        name: tenantID
+        required: true
+        type: integer
+      - description: Product ID
+        in: path
+        name: productID
+        required: true
+        type: integer
+      - description: Product fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/modeltypes.UpdateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/catalog.UpdateProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/initiallizers.ErrorResponse'
+      security:
+      - CookieAuth: []
+      summary: Update a tenant product
+      tags:
+      - Products
+securityDefinitions:
+  CookieAuth:
+    in: header
+    name: Cookie
+    type: apiKey
+swagger: "2.0"

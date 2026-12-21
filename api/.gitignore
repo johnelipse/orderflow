@@ -1,0 +1,19 @@
+# Env/secrets
+.env
+.env.*
+!.env.example
+
+# Air / local build artifacts
+tmp/
+build-errors.log
+*.exe
+*.exe~
+*.test
+*.out
+
+# Local scratch
+*.ps1
+!*.example.ps1
+
+# OS
+.DS_Store
